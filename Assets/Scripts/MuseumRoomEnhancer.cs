@@ -535,7 +535,7 @@ public class MuseumRoomEnhancer : MonoBehaviour
         // Quad visible front face is -Z; rotate 180 deg around Y when facing +localZ
         panel.transform.localRotation = localForwardSign > 0f ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
         // Inset slightly to leave a clean border frame and preserve 3:4 photo aspect ratio (1920x2560)
-        panel.transform.localScale = new Vector3(0.94f, 0.93f, 1f);
+        panel.transform.localScale = new Vector3(0.93f, 0.93f, 1f);
         panel.GetComponent<Renderer>().sharedMaterial = mat;
         DestroyImmediate(panel.GetComponent<Collider>());
     }
