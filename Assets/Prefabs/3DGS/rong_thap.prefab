@@ -659,7 +659,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RongThapAssemblyController
   exhibitTitle: "M\xF4 h\xECnh Nh\xE0 R\xF4ng th\u1EA5p (3DGS)"
-  exhibitDescription: "M\xF4 h\xECnh nh\xE0 R\xF4ng th\u1EA5p truy\u1EC1n th\u1ED1ng t\xE1i t\u1EA1o b\u1EB1ng c\xF4ng ngh\u1EC7 3D Gaussian Splatting (3DGS), g\u1ED3m ph\u1EA7n t\u1ED5ng th\u1EC3 (rong_thap) v\xE0 hai b\u1ED9 ph\u1EADn t\xE1ch r\u1EDDi: m\xE1i nh\xE0 (mai) v\xE0 th\xE2n/s\xE0n (than).\n\n\u2022 Khi nh\u1EA5c m\xE1i ra, m\xF4 h\xECnh t\u1ED5ng th\u1EC3 (rong_thap) t\u1EF1 \u0111\u1ED9ng \u1EA9n \u0111\u1EC3 nh\xECn r\xF5 c\u1EA5u tr\xFAc b\xEAn trong.\n\u2022 Th\u1EA3 m\xE1i \u0111\u1EC3 quan s\xE1t hi\u1EC7u \u1EE9ng v\u1EADt c\u1EE9ng: r\u01A1i xu\u1ED1ng b\xE0n \u2192 b\u1EADt ra \u2192 r\u01A1i xu\u1ED1ng s\xE0n.\n\u2022 VR: B\xF3p Grip \u0111\u1EC3 nh\u1EA5c/xoay/di chuy\u1EC3n, nh\u1EA5n Activate \u0111\u1EC3 xem th\xF4ng tin.\n\u2022 Chu\u1ED9t: Gi\u1EEF chu\u1ED9t tr\xE1i k\xE9o \u0111\u1EC3 nh\u1EA5c, cu\u1ED9n \u0111\u1EC3 \u0111\u1EA9y g\u1EA7n/xa, Shift + k\xE9o (ho\u1EB7c Q/E) \u0111\u1EC3 xoay, R \u0111\u1EB7t l\u1EA1i v\u1ECB tr\xED, T \u1EA9n/hi\u1EC7n rong_thap."
+  exhibitDescription: "Nh\xe0 r\xf4ng l\xe0 c\xf4ng tr\xecnh ki\u1ebfn tr\xfac c\u1ed9ng \u0111\u1ed3ng ti\xeau bi\u1ec3u, gi\u1eef v\u1ecb tr\xed trung t\xe2m trong \u0111\u1eddi s\u1ed1ng v\u0103n h\xf3a c\u1ee7a ng\u01b0\u1eddi Ba-na. \u0110\xe2y l\xe0 n\u01a1i di\u1ec5n ra c\xe1c ho\u1ea1t \u0111\u1ed9ng h\u1ed9i h\u1ecdp, nghi l\u1ec5, l\u1ec5 h\u1ed9i, \u0111\xf3n ti\u1ebfp kh\xe1ch v\xe0 trao truy\u1ec1n tri th\u1ee9c gi\u1eefa c\xe1c th\u1ebf h\u1ec7."
   rongThapRenderer: {fileID: 5749713545013378332}
   maiPart: {fileID: 1028772324106267729}
   thanPart: {fileID: 4167522208557193378}

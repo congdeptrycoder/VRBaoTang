@@ -5642,10 +5642,10 @@ RectTransform:
   - {fileID: 1662363484}
   m_Father: {fileID: 1530446157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &242184061
 MonoBehaviour:
@@ -7288,10 +7288,10 @@ MonoBehaviour:
   screenHeaderText: {fileID: 1020799278}
   screenDescriptionText: {fileID: 1212343833}
   defaultHeaderText: "Nh\xE0 R\xF4ng Th\u1EA5p (3DGS)"
-  defaultDescriptionText: "\u0110i l\u1EA1i g\u1EA7n v\xE0 b\u1EA5m c\xE1c n\xFAt b\xEAn d\u01B0\u1EDBi \u0111\u1EC3 l\xE0m n\u1ED5i b\u1EADt t\u1EEBng b\u1ED9 ph\u1EADn (M\xE1i nh\xE0 / Th\xE2n & s\xE0n) ho\u1EB7c xem to\xE0n b\u1ED9 m\xF4 h\xECnh."
+  defaultDescriptionText: "Nh\xE0 r\xF4ng l\xE0 c\xF4ng tr\xECnh ki\u1EBFn tr\xFAc c\u1ED9ng \u0111\u1ED3ng ti\xEAu bi\u1EC3u, gi\u1EEF v\u1ECB tr\xED trung t\xE2m trong \u0111\u1EDDi s\u1ED1ng v\u0103n h\xF3a c\u1EE7a ng\u01B0\u1EDDi Ba-na. \u0110\xE2y l\xE0 n\u01A1i di\u1EC5n ra c\xE1c ho\u1EA1t \u0111\u1ED9ng h\u1ED9i h\u1ECDp, nghi l\u1EC5, l\u1EC5 h\u1ED9i, \u0111\xF3n ti\u1EBFp kh\xE1ch v\xE0 trao truy\u1EC1n tri th\u1EE9c gi\u1EEFa c\xE1c th\u1EBF h\u1EC7."
   partButtons:
   - partTitle: "M\xE1i Nh\xE0 R\xF4ng Th\u1EA5p"
-    partDescription: "M\xE1i Nh\xE0 R\xF4ng d\u1ED1c l\u1EDBn \u0111\u1EB7c tr\u01B0ng c\u1EE7a v\xF9ng Tr\u01B0\u1EDDng S\u01A1n - T\xE2y Nguy\xEAn. Khi ch\u1ECDn, ph\u1EA7n th\xE2n \u0111\u01B0\u1EE3c l\xE0m m\u1EDD \u0111\u1EC3 quan s\xE1t r\xF5 k\u1EBFt c\u1EA5u m\xE1i."
+    partDescription: "M\xE1i nh\xE0 r\xF4ng Ba-na c\xF3 h\xECnh d\xE1ng cong, thon nh\u1ECDn \u1EDF ph\u1EA7n \u0111\u1EC9nh v\xE0 ph\u1ED3ng r\u1ED9ng \u1EDF ph\xEDa d\u01B0\u1EDBi hai m\xE1i ch\xEDnh. Thi\u1EBFt k\u1EBF n\xE0y gi\xFAp t\u0103ng kh\u1EA3 n\u0103ng ch\u1ECBu gi\xF3, t\u1EA1o s\u1EF1 v\u1EEFng ch\u1EAFc cho c\xF4ng tr\xECnh."
     button: {fileID: 1725440311}
     isResetAllButton: 0
     rongThapPart: {fileID: 919007158}
@@ -7300,7 +7300,7 @@ MonoBehaviour:
     directSplatRenderer: {fileID: 0}
     autoBindPartName: 
   - partTitle: "Th\xE2n v\xE0 S\xE0n Nh\xE0 R\xF4ng"
-    partDescription: "H\u1EC7 khung c\u1ED9t v\xE0 s\xE0n n\xE2ng b\u1EB1ng g\u1ED7 gi\xFAp ch\u1ED1ng \u1EA9m v\xE0 n\xE2ng \u0111\u1EE1 to\xE0n b\u1ED9 m\xE1i l\u1EDBn ph\xEDa tr\xEAn. Ph\u1EA7n m\xE1i \u0111\u01B0\u1EE3c l\xE0m m\u1EDD khi xem b\u1ED9 ph\u1EADn n\xE0y."
+    partDescription: "Nh\xE0 r\xF4ng Ba-na \u0111\u01B0\u1EE3c d\u1EF1ng tr\xEAn h\u1EC7 th\u1ED1ng 8 c\xE2y c\u1ED9t g\u1ED7 l\u1EDBn, trong \u0111\xF3 4 c\u1ED9t ch\xEDnh c\xF3 \u0111\u01B0\u1EDDng k\xEDnh g\u1EA7n 60 cm. Ph\u1EA7n khung nh\xE0 g\u1ED3m nhi\u1EC1u thanh x\xE0 \u0111\u01B0\u1EE3c b\u1ED1 tr\xED theo chi\u1EC1u ngang, chi\u1EC1u \u0111\u1EE9ng v\xE0 chi\u1EC1u xi\xEAn, li\xEAn k\u1EBFt ch\u1EB7t ch\u1EBD v\u1EDBi nhau. H\u1EC7 th\u1ED1ng n\xE0y c\xF3 t\xE1c d\u1EE5ng n\xE2ng \u0111\u1EE1, gi\u1EB1ng ch\u1ED1ng v\xE0 t\u1EA1o s\u1EF1 v\u1EEFng ch\u1EAFc cho to\xE0n b\u1ED9 c\xF4ng tr\xECnh."
     button: {fileID: 1301056903}
     isResetAllButton: 0
     rongThapPart: {fileID: 919007157}
@@ -23166,7 +23166,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Nh\xE0 R\xF4ng Th\u1EA5p (3DGS)"
+  m_Text: "Nh\xE0 R\xF4ng Ba-na (3DGS)"
 --- !u!222 &1020799279
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -26040,10 +26040,10 @@ RectTransform:
   - {fileID: 1650615883}
   m_Father: {fileID: 1628155671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1093890949
 MonoBehaviour:
@@ -26320,10 +26320,10 @@ RectTransform:
   - {fileID: 936378030}
   m_Father: {fileID: 1530446157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1110334362
 MonoBehaviour:
@@ -28496,16 +28496,16 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: b37e3e8c0944c3441a529bea657618ad, type: 3}
     m_FontSize: 21
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 14
+    m_MaxSize: 21
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
-    m_LineSpacing: 1.2
-  m_Text: "\u0110i l\u1EA1i g\u1EA7n v\xE0 b\u1EA5m c\xE1c n\xFAt b\xEAn d\u01B0\u1EDBi \u0111\u1EC3 l\xE0m n\u1ED5i b\u1EADt t\u1EEBng b\u1ED9 ph\u1EADn (M\xE1i nh\xE0 / Th\xE2n & s\xE0n) ho\u1EB7c xem to\xE0n b\u1ED9 m\xF4 h\xECnh."
+    m_LineSpacing: 1.15
+  m_Text: "Nh\xE0 r\xF4ng l\xE0 c\xF4ng tr\xECnh ki\u1EBFn tr\xFAc c\u1ED9ng \u0111\u1ED3ng ti\xEAu bi\u1EC3u, gi\u1EEF v\u1ECB tr\xED trung t\xE2m trong \u0111\u1EDDi s\u1ED1ng v\u0103n h\xF3a c\u1EE7a ng\u01B0\u1EDDi Ba-na. \u0110\xE2y l\xE0 n\u01A1i di\u1EC5n ra c\xE1c ho\u1EA1t \u0111\u1ED9ng h\u1ED9i h\u1ECDp, nghi l\u1EC5, l\u1EC5 h\u1ED9i, \u0111\xF3n ti\u1EBFp kh\xE1ch v\xE0 trao truy\u1EC1n tri th\u1EE9c gi\u1EEFa c\xE1c th\u1EBF h\u1EC7."
 --- !u!222 &1212343834
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -30937,10 +30937,10 @@ RectTransform:
   - {fileID: 249636527}
   m_Father: {fileID: 1628155671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1301056903
 MonoBehaviour:
@@ -36467,10 +36467,10 @@ RectTransform:
   - {fileID: 939053964}
   m_Father: {fileID: 1508836240}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1506112355
 MonoBehaviour:
@@ -41507,10 +41507,10 @@ RectTransform:
   - {fileID: 1018032713}
   m_Father: {fileID: 1628155671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1725440311
 MonoBehaviour:
@@ -43671,10 +43671,10 @@ RectTransform:
   - {fileID: 1736310590}
   m_Father: {fileID: 1530446157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1824681492
 MonoBehaviour:
@@ -47818,10 +47818,10 @@ RectTransform:
   - {fileID: 400746760}
   m_Father: {fileID: 1508836240}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2015652045
 MonoBehaviour:
@@ -48428,10 +48428,10 @@ RectTransform:
   - {fileID: 115600797}
   m_Father: {fileID: 1530446157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2033103278
 MonoBehaviour:

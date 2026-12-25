@@ -10,12 +10,8 @@ public class RongThapAssemblyController : MonoBehaviour
     public string exhibitTitle = "Mô hình Nhà Rông thấp (3DGS)";
     [TextArea(4, 10)]
     public string exhibitDescription =
-        "Mô hình nhà Rông thấp truyền thống tái tạo bằng công nghệ 3D Gaussian Splatting (3DGS), " +
-        "gồm phần tổng thể (rong_thap) và hai bộ phận tách rời: mái nhà (mai) và thân/sàn (than).\n\n" +
-        "• Nhấc mái hoặc thân ra: rong_thap tự động ẩn để nhìn rõ cấu trúc bên trong.\n" +
-        "• Thả mái/thân: hiệu ứng vật cứng rơi xuống bàn → bật ra → rơi xuống sàn.\n" +
-        "• Đặt lại: đưa thân lại gần bàn Model_Top_2 để hút nhẹ vào đúng chỗ; sau đó đưa mái lại gần thân để hút khớp (không hút nếu thân đang dưới đất).\n" +
-        "• VR: Bóp Grip để nhấc/xoay/di chuyển. Chuột: Giữ trái kéo, cuộn đẩy gần/xa, Shift+kéo (Q/E) xoay, R đặt lại, T ẩn/hiện rong_thap.";
+        "Nhà rông là công trình kiến trúc cộng đồng tiêu biểu, giữ vị trí trung tâm trong đời sống văn hóa của người Ba-na. " +
+        "Đây là nơi diễn ra các hoạt động hội họp, nghi lễ, lễ hội, đón tiếp khách và trao truyền tri thức giữa các thế hệ.";
 
     [Header("Tham chiếu các bộ phận")]
     public GaussianSplatRenderer rongThapRenderer;
@@ -470,8 +466,8 @@ public class RongThapAssemblyController : MonoBehaviour
         descRect.offsetMax = new Vector2(-26f, -86f);
         Text descText = descObj.AddComponent<Text>();
         descText.font = font;
-        descText.fontSize = 18;
-        descText.lineSpacing = 1.24f;
+        descText.fontSize = 20;
+        descText.lineSpacing = 1.28f;
         descText.alignment = TextAnchor.UpperLeft;
         descText.color = new Color32(245, 238, 228, 255);
         descText.text = exhibitDescription;
