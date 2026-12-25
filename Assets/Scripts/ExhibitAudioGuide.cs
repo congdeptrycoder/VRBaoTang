@@ -6,12 +6,20 @@ public class ExhibitAudioGuide : MonoBehaviour
     public enum Language { Vietnamese, English, French }
 
     [Header("Khoảng cách hiển thị (mét)")]
-    public float showDistance = 3.0f;
+    public float showDistance = 2.8f;
+    public float hideDistance = 3.3f;
 
     [Header("File âm thanh theo ngôn ngữ")]
     public AudioClip clipVietnamese;
     public AudioClip clipEnglish;
     public AudioClip clipFrench;
+
+    [Header("Lời thoại (Script) theo ngôn ngữ")]
+    [TextArea(4, 10)] public string scriptVietnamese;
+    [TextArea(4, 10)] public string scriptEnglish;
+    [TextArea(4, 10)] public string scriptFrench;
+    public Text transcriptText;
+    public ScrollRect transcriptScrollRect;
 
     [Header("Tham chiếu Component & UI")]
     public AudioSource audioSource;
@@ -41,6 +49,7 @@ public class ExhibitAudioGuide : MonoBehaviour
     private Language _currentLang = Language.Vietnamese;
     private bool _isPlaying = false;
     private bool _isSeeking = false;
+    private int _lastCharCount = -1;
 
     private void Start()
     {
@@ -73,37 +82,50 @@ public class ExhibitAudioGuide : MonoBehaviour
         seekSlider.onValueChanged.AddListener(OnSeekSliderChanged);
 
         UpdatePlayPauseUI();
+        UpdateTranscript(0f);
     }
 
     private void Update()
     {
-        if (_playerCam == null)
+        if (_playerCam == null || !_playerCam.gameObject.activeInHierarchy)
         {
             if (Camera.main != null) _playerCam = Camera.main.transform;
             else return;
         }
 
-        // Hiện bảng khi đến gần, ẩn khi rời xa
-        float dist = Vector3.Distance(transform.position, _playerCam.position);
-        bool isNear = dist <= showDistance;
+        // Hiện bảng khi đến gần, ẩn khi rời xa (tính theo khoảng cách ngang XZ)
+        float dx = transform.position.x - _playerCam.position.x;
+        float dz = transform.position.z - _playerCam.position.z;
+        float dist = Mathf.Sqrt(dx * dx + dz * dz);
 
-        if (uiRoot != null && uiRoot.activeSelf != isNear)
+        if (uiRoot != null)
         {
-            uiRoot.SetActive(isNear);
-            if (!isNear && _isPlaying)
-                StopAudio();
+            if (!uiRoot.activeSelf && dist <= showDistance)
+            {
+                uiRoot.SetActive(true);
+            }
+            else if (uiRoot.activeSelf && dist > Mathf.Max(showDistance, hideDistance))
+            {
+                uiRoot.SetActive(false);
+                if (_isPlaying)
+                    StopAudio();
+                UpdateTranscript(0f);
+            }
         }
 
-        // Cập nhật thanh tua và thời gian khi đang phát
+        // Cập nhật thanh tua, thời gian và lời thoại khi đang phát
         if (_isPlaying && audioSource.clip != null)
         {
             if (!audioSource.isPlaying)
             {
                 StopAudio();
+                UpdateTranscript(1f); // Phát hết audio -> hiện 100% script
             }
             else if (!_isSeeking && audioSource.clip.length > 0f)
             {
-                seekSlider.SetValueWithoutNotify(audioSource.time / audioSource.clip.length);
+                float progress = audioSource.time / audioSource.clip.length;
+                seekSlider.SetValueWithoutNotify(progress);
+                UpdateTranscript(progress);
             }
             UpdateTimeText();
         }
@@ -125,6 +147,8 @@ public class ExhibitAudioGuide : MonoBehaviour
         audioSource.clip = newClip;
         audioSource.time = 0f;
         seekSlider.SetValueWithoutNotify(0f);
+        _lastCharCount = -1;
+        UpdateTranscript(0f);
 
         if (autoPlayIfWasPlaying && wasPlaying && newClip != null)
         {
@@ -170,20 +194,64 @@ public class ExhibitAudioGuide : MonoBehaviour
 
     public void SeekBy(float deltaSeconds)
     {
-        if (audioSource.clip == null) return;
+        if (audioSource.clip == null || audioSource.clip.length <= 0f) return;
         float newTime = Mathf.Clamp(audioSource.time + deltaSeconds, 0f, audioSource.clip.length - 0.01f);
         audioSource.time = newTime;
-        seekSlider.SetValueWithoutNotify(newTime / audioSource.clip.length);
+
+        float progress = newTime / audioSource.clip.length;
+        seekSlider.SetValueWithoutNotify(progress);
+        UpdateTranscript(progress);
         UpdateTimeText();
     }
 
     private void OnSeekSliderChanged(float normalizedValue)
     {
-        if (audioSource.clip == null) return;
+        if (audioSource.clip == null || audioSource.clip.length <= 0f) return;
         _isSeeking = true;
         audioSource.time = Mathf.Clamp(normalizedValue * audioSource.clip.length, 0f, audioSource.clip.length - 0.01f);
+        UpdateTranscript(audioSource.time / audioSource.clip.length);
         UpdateTimeText();
         _isSeeking = false;
+    }
+
+    private string GetCurrentScript()
+    {
+        return _currentLang switch
+        {
+            Language.Vietnamese => scriptVietnamese,
+            Language.English => scriptEnglish,
+            Language.French => scriptFrench,
+            _ => scriptVietnamese
+        } ?? string.Empty;
+    }
+
+    private void UpdateTranscript(float normalizedProgress)
+    {
+        if (transcriptText == null) return;
+
+        string fullText = GetCurrentScript();
+        if (string.IsNullOrEmpty(fullText))
+        {
+            transcriptText.text = string.Empty;
+            _lastCharCount = 0;
+            if (transcriptScrollRect != null)
+                transcriptScrollRect.verticalNormalizedPosition = 1f;
+            return;
+        }
+
+        float t = Mathf.Clamp01(normalizedProgress);
+        int charCount = Mathf.RoundToInt(t * fullText.Length);
+        if (charCount == _lastCharCount)
+            return;
+
+        _lastCharCount = charCount;
+        transcriptText.text = fullText.Substring(0, charCount);
+
+        if (transcriptScrollRect != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            transcriptScrollRect.verticalNormalizedPosition = (charCount == 0) ? 1f : 0f;
+        }
     }
 
     private void UpdateLanguageButtonVisuals()
