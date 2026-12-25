@@ -11,9 +11,14 @@ public class MuseumLocomotionEnhancer : MonoBehaviour
     public float playerRadius = 0.3f;
     public float maxStepOffset = 0.25f;
 
-    [Header("Sprint (Shift + W)")]
+    [Header("Sprint (Shift + WASD / Mũi tên)")]
     public float normalMoveSpeed = 2.5f;
     public float sprintMoveSpeed = 6.0f;
+
+    [Header("Crouch (Giữ Ctrl)")]
+    public float crouchHeight = 1.05f;
+    public float crouchMoveSpeed = 1.3f;
+    public float crouchTransitionSpeed = 10f;
 
     [Header("Jump (Space)")]
     public float jumpHeight = 1.2f;
@@ -24,7 +29,10 @@ public class MuseumLocomotionEnhancer : MonoBehaviour
     private ContinuousMoveProvider _moveProvider;
     private GravityProvider _gravityProvider;
     private Transform _headCamera;
+    private Transform _cameraOffset;
 
+    private float _currentHeight;
+    private bool _isCrouching;
     private float _verticalVelocity;
     private bool _isJumping;
     private bool _gravityWasEnabled;
@@ -37,21 +45,23 @@ public class MuseumLocomotionEnhancer : MonoBehaviour
 
         Camera cam = GetComponentInChildren<Camera>(true);
         _headCamera = cam != null ? cam.transform : transform;
+        _cameraOffset = transform.Find("Camera Offset");
+
+        _currentHeight = playerHeight;
 
         if (_controller != null)
         {
-            _controller.height = playerHeight;
+            _controller.height = _currentHeight;
             _controller.radius = playerRadius;
             _controller.stepOffset = maxStepOffset;
-            _controller.center = new Vector3(0f, playerHeight * 0.5f, 0f);
+            _controller.center = new Vector3(0f, _currentHeight * 0.5f, 0f);
         }
 
-        Transform camOffset = transform.Find("Camera Offset");
-        if (camOffset != null)
+        if (_cameraOffset != null)
         {
-            Vector3 p = camOffset.localPosition;
-            p.y = playerHeight;
-            camOffset.localPosition = p;
+            Vector3 p = _cameraOffset.localPosition;
+            p.y = _currentHeight;
+            _cameraOffset.localPosition = p;
         }
 
         if (_moveProvider != null)
@@ -64,29 +74,99 @@ public class MuseumLocomotionEnhancer : MonoBehaviour
         if (kb == null)
             return;
 
+        HandleCrouch(kb);
         HandleSprint(kb);
         HandleJump(kb);
+    }
+
+    private void HandleCrouch(Keyboard kb)
+    {
+        bool ctrlHeld = kb.leftCtrlKey.isPressed || kb.rightCtrlKey.isPressed;
+        bool wantCrouch = ctrlHeld;
+
+        if (!wantCrouch && _isCrouching && !CanStandUp())
+            wantCrouch = true;
+
+        _isCrouching = wantCrouch;
+        float targetHeight = _isCrouching ? Mathf.Clamp(crouchHeight, 0.5f, playerHeight) : playerHeight;
+
+        if (Mathf.Abs(_currentHeight - targetHeight) > 0.001f)
+        {
+            _currentHeight = Mathf.Lerp(_currentHeight, targetHeight, Time.deltaTime * crouchTransitionSpeed);
+            if (Mathf.Abs(_currentHeight - targetHeight) <= 0.002f)
+                _currentHeight = targetHeight;
+
+            ApplyPlayerHeight(_currentHeight);
+        }
+    }
+
+    private void ApplyPlayerHeight(float height)
+    {
+        if (_controller != null)
+        {
+            _controller.height = height;
+            _controller.center = new Vector3(0f, height * 0.5f, 0f);
+        }
+
+        if (_cameraOffset != null)
+        {
+            Vector3 p = _cameraOffset.localPosition;
+            p.y = height;
+            _cameraOffset.localPosition = p;
+        }
+    }
+
+    private bool CanStandUp()
+    {
+        if (_controller == null)
+            return true;
+
+        float extraHeight = playerHeight - _currentHeight;
+        if (extraHeight <= 0.01f)
+            return true;
+
+        float radius = Mathf.Max(0.05f, _controller.radius * 0.9f);
+        Vector3 headTop = transform.position + Vector3.up * (_currentHeight - radius);
+        return !Physics.SphereCast(headTop, radius, Vector3.up, out _, extraHeight + 0.05f, ~0, QueryTriggerInteraction.Ignore);
     }
 
     private void HandleSprint(Keyboard kb)
     {
         bool shiftHeld = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
-        bool wHeld = kb.wKey.isPressed;
-        bool isSprinting = shiftHeld && wHeld;
+
+        Vector2 moveInput = Vector2.zero;
+        if (kb.wKey.isPressed || kb.upArrowKey.isPressed) moveInput.y += 1f;
+        if (kb.sKey.isPressed || kb.downArrowKey.isPressed) moveInput.y -= 1f;
+        if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) moveInput.x += 1f;
+        if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) moveInput.x -= 1f;
+
+        bool hasMoveInput = moveInput.sqrMagnitude > 0.0001f;
+        bool isSprinting = shiftHeld && hasMoveInput && !_isCrouching;
 
         if (_moveProvider != null)
         {
-            _moveProvider.moveSpeed = isSprinting ? sprintMoveSpeed : normalMoveSpeed;
+            if (_isCrouching)
+                _moveProvider.moveSpeed = crouchMoveSpeed;
+            else
+                _moveProvider.moveSpeed = isSprinting ? sprintMoveSpeed : normalMoveSpeed;
         }
 
         if (isSprinting && _controller != null && _controller.enabled)
         {
-            Vector3 forward = _headCamera != null ? _headCamera.forward : transform.forward;
+            Transform basis = _headCamera != null ? _headCamera : transform;
+            Vector3 forward = basis.forward;
+            Vector3 right = basis.right;
             forward.y = 0f;
-            if (forward.sqrMagnitude > 0.0001f)
+            right.y = 0f;
+
+            if (forward.sqrMagnitude > 0.0001f) forward.Normalize();
+            if (right.sqrMagnitude > 0.0001f) right.Normalize();
+
+            Vector3 moveDir = (forward * moveInput.y + right * moveInput.x);
+            if (moveDir.sqrMagnitude > 0.0001f)
             {
-                forward.Normalize();
-                _controller.Move(forward * (sprintMoveSpeed * Time.deltaTime));
+                moveDir.Normalize();
+                _controller.Move(moveDir * (sprintMoveSpeed * Time.deltaTime));
             }
         }
     }
@@ -96,7 +176,7 @@ public class MuseumLocomotionEnhancer : MonoBehaviour
         if (_controller == null || !_controller.enabled)
             return;
 
-        if (!_isJumping && kb.spaceKey.wasPressedThisFrame && IsGrounded())
+        if (!_isJumping && !_isCrouching && kb.spaceKey.wasPressedThisFrame && IsGrounded())
         {
             _isJumping = true;
             _verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight);

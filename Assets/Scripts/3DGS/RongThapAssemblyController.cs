@@ -37,14 +37,20 @@ public class RongThapAssemblyController : MonoBehaviour
     public Vector3 panelOffsetFromTop = new Vector3(0f, 0.24f, 0f);
     public float panelPullTowardsCamera = 0.30f;
 
+    [Header("Nổi bật / làm mờ bộ phận khi xem từ bảng điều khiển")]
+    public float highlightPartOpacity = 1.3f;
+    public float dimmedPartOpacity = 0.14f;
+
     public bool IsMaiDetached { get; private set; }
     public bool IsRongThapVisible => _rongThapVisible;
+    public RongThapPartInteractable HighlightedPart => _highlightedPart;
 
     private Camera _mainCam;
     private bool _manualForceHideRongThap;
     private bool _rongThapVisible = true;
     private bool _stateInitialized;
     private bool _isInfoOpen;
+    private RongThapPartInteractable _highlightedPart;
 
     private Vector3 _maiHomeWorldPos;
     private Quaternion _maiHomeWorldRot;
@@ -110,7 +116,7 @@ public class RongThapAssemblyController : MonoBehaviour
 
         IsMaiDetached = !(maiAtHome && thanAtHome);
 
-        bool shouldShowRongThap = !IsMaiDetached && !_manualForceHideRongThap;
+        bool shouldShowRongThap = !IsMaiDetached && !_manualForceHideRongThap && _highlightedPart == null;
         if (!_stateInitialized || shouldShowRongThap != _rongThapVisible)
         {
             ApplyVisibilityState(shouldShowRongThap, force: false);
@@ -171,8 +177,9 @@ public class RongThapAssemblyController : MonoBehaviour
 
     public void NotifyPartGrabStarted(RongThapPartInteractable part)
     {
+        _highlightedPart = null;
         IsMaiDetached = true;
-        ApplyVisibilityState(showRongThap: false, force: false);
+        ApplyVisibilityState(showRongThap: false, force: true);
     }
 
     public void NotifyPartSnappedOrReset(RongThapPartInteractable part)
@@ -212,14 +219,55 @@ public class RongThapAssemblyController : MonoBehaviour
             rongThapRenderer.InvalidateTemporalHistory();
         }
 
-        if (maiPart != null)
-            maiPart.SetBaseOpacity(partsOpacity);
+        if (_highlightedPart != null && !showRongThap)
+        {
+            if (maiPart != null)
+                maiPart.SetBaseOpacity(_highlightedPart == maiPart ? highlightPartOpacity : dimmedPartOpacity);
+            if (thanPart != null)
+                thanPart.SetBaseOpacity(_highlightedPart == thanPart ? highlightPartOpacity : dimmedPartOpacity);
+        }
+        else
+        {
+            if (maiPart != null)
+                maiPart.SetBaseOpacity(partsOpacity);
 
-        if (thanPart != null)
-            thanPart.SetBaseOpacity(partsOpacity);
+            if (thanPart != null)
+                thanPart.SetBaseOpacity(partsOpacity);
+        }
 
         if (showRongThap)
             _manualForceHideRongThap = false;
+    }
+
+    public void SetHighlightedPart(RongThapPartInteractable part)
+    {
+        if (part == null)
+        {
+            ClearHighlightedPart();
+            return;
+        }
+
+        _highlightedPart = part;
+        _rongThapVisible = false;
+
+        if (rongThapRenderer != null)
+        {
+            rongThapRenderer.m_OpacityScale = 0f;
+            rongThapRenderer.InvalidateTemporalHistory();
+        }
+
+        if (maiPart != null)
+            maiPart.SetBaseOpacity(part == maiPart ? highlightPartOpacity : dimmedPartOpacity);
+
+        if (thanPart != null)
+            thanPart.SetBaseOpacity(part == thanPart ? highlightPartOpacity : dimmedPartOpacity);
+    }
+
+    public void ClearHighlightedPart()
+    {
+        _highlightedPart = null;
+        bool shouldShowRongThap = !IsMaiDetached && !_manualForceHideRongThap;
+        ApplyVisibilityState(shouldShowRongThap, force: true);
     }
 
     public void ToggleRongThapManual()
@@ -246,6 +294,7 @@ public class RongThapAssemblyController : MonoBehaviour
 
     public void ResetAllParts()
     {
+        _highlightedPart = null;
         IsMaiDetached = false;
         _manualForceHideRongThap = false;
 

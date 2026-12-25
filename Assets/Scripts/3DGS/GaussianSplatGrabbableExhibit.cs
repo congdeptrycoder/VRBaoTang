@@ -96,6 +96,12 @@ public class GaussianSplatGrabbableExhibit : MonoBehaviour
     private float _resetTimer;
     private Vector3 _resetStartPos;
     private Quaternion _resetStartRot;
+    private float _externalOpacityMultiplier = 1f;
+
+    public void SetExternalOpacityMultiplier(float mult)
+    {
+        _externalOpacityMultiplier = Mathf.Clamp(mult, 0.05f, 3f);
+    }
 
     // Outline wireframe (12 edges of BoxCollider)
     private LineRenderer[] _edgeLines;
@@ -591,7 +597,7 @@ public class GaussianSplatGrabbableExhibit : MonoBehaviour
         bool isActive = _isXRGrabbed || _isDesktopGrabbed || _isInfoOpen;
         bool isHovered = _isXRHovered || _isDesktopHovered;
 
-        float targetOpacity = isActive ? activeOpacity : (isHovered ? hoverOpacity : baseOpacity);
+        float targetOpacity = (isActive ? activeOpacity : (isHovered ? hoverOpacity : baseOpacity)) * _externalOpacityMultiplier;
         float targetSplatScale = 1f;
 
         if (_touchPulseTimer > 0f)
